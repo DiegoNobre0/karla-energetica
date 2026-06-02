@@ -650,3 +650,27 @@ $font-montserrat: 'Montserrat', sans-serif;
     border: none;
     margin: 8px auto 16px;
 }
+
+.gold-btn-solid {
+    background: $color-gold;
+    color: $color-navy;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-family: $font-montserrat;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: #ffffff;
+        color: $color-navy;
+        transform: scale(1.05);
+    }
+}

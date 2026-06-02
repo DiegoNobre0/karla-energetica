@@ -7,7 +7,12 @@
             <h1 class="title-cinzel text-gold">{{ service.title }}</h1>
             <hr class="gold-divider">
             <p class="hero-subtitle">{{ service.subtitle }}</p>
+              <button class="gold-btn-solid" (click)="whatsapp()">
+                <mat-icon>calendar_month</mat-icon>
+                {{ service.button }}
+            </button>
         </div>
+        
         <div class="hero-scroll-hint">
             <span>Role para descobrir</span>
             <mat-icon>keyboard_arrow_down</mat-icon>
@@ -27,7 +32,7 @@
         <div class="intro-grid">
             <div class="intro-image-col">
                 <div class="intro-img-wrapper">
-                    <img [src]="service.heroImage" [alt]="service.title" />
+                    <img [src]="service.heroImage2" [alt]="service.title" />
                     <div class="intro-img-badge">
                         <mat-icon>schedule</mat-icon>
                         <span>{{ service.duration }}</span>
@@ -48,7 +53,7 @@
     <section class="benefits-section">
         <div class="section-header text-center">
             <p class="label-overline text-gold">POR QUE ESCOLHER</p>
-            <h2 class="title-cinzel">O QUE VOCÊ RECEBE</h2>
+            <h2 class="title-cinzel">{{ service.titleBen || 'O QUE VOCÊ RECEBE'}}</h2>
             <hr class="gold-divider">
         </div>
         <div class="cards-grid">
@@ -65,7 +70,7 @@
     <section class="process-section div-curva-top">
         <div class="section-header text-center">
             <p class="label-overline" style="color: rgba(211,158,54,0.7);">PASSO A PASSO</p>
-            <h2 class="title-cinzel text-gold">COMO FUNCIONA</h2>
+            <h2 class="title-cinzel text-gold">{{ service.titleFun || 'COMO FUNCIONA' }}</h2>
             <hr class="gold-divider">
         </div>
         <div class="process-steps">
@@ -116,16 +121,16 @@
     <section class="cta-section">
         <div class="cta-inner">
             <div class="cta-star-decoration">✦</div>
-            <h2 class="title-cinzel">PRONTA PARA INICIAR<br>SUA JORNADA?</h2>
-            <hr class="gold-divider" style="margin: 1.5rem auto;">
-            <p>As vagas para sessões individuais são limitadas para garantir a qualidade e presença plena da entrega energética.</p>
+           <h2 class="title-cinzel">{{ service?.titlefinal ? service.titlefinal : 'PRONTA PARA INICIAR SUA JORNADA?' }}</h2>
+            <hr class="gold-divider" style="margin: 1.5rem auto;">           
+            <p>{{ service?.vagas ? service.vagas : 'As vagas para sessões individuais são limitadas para garantir a qualidade e presença plena da entrega energética.' }}</p>
             <button class="gold-btn-solid" (click)="whatsapp()">
                 <mat-icon svgIcon="whatsapp"></mat-icon>
                 AGENDAR MINHA SESSÃO
             </button>
             <p class="cta-reassurance">
                 <mat-icon>lock</mat-icon>
-                Sigilo absoluto · Espaço de acolhimento · Sem julgamentos
+                {{ service?.reassurance ? service.reassurance : 'Sigilo absoluto · Espaço de acolhimento · Sem julgamentos' }}
             </p>
         </div>
     </section>
