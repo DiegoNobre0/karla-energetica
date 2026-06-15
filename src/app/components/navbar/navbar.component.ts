@@ -43,6 +43,7 @@ buildMenu() {
           { label: 'Tarot Terapêutico', command: () => this.navigate('/servicos/tarot') },
           { label: 'Sessões de Reiki', command: () => this.navigate('/servicos/reiki') },
           { label: 'Mesa Radiônica', command: () => this.navigate('/servicos/mesa-radionica') },
+          { label: 'Mesa de Expansão', command: () => this.navigate('/servicos/mesa-expansao') },
           { label: 'Cromoterapia', command: () => this.navigate('/servicos/cromoterapia') },
           { label: 'Cristaloterapia', command: () => this.navigate('/servicos/cristaloterapia') },
           { label: 'Limpeza Energética', command: () => this.navigate('/servicos/limpeza-energetica') },

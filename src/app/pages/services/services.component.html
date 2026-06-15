@@ -4,7 +4,7 @@
     <section class="hero-service" [style.backgroundImage]="getBgImage(service.heroImage)">
         <div class="hero-overlay"></div>
         <div class="hero-content">    
-            <h1 class="title-cinzel text-gold">{{ service.title }}</h1>
+            <h1 class="title-cinzel text-gold" [innerHTML]="service.title"></h1>
             <hr class="gold-divider">
             <p class="hero-subtitle">{{ service.subtitle }}</p>
               <button class="gold-btn-solid" (click)="whatsapp()">
@@ -23,7 +23,7 @@
     <section class="quote-section">
         <div class="quote-inner">
             <mat-icon class="quote-icon">format_quote</mat-icon>
-            <p class="quote-text title-cinzel">{{ service.quote }}</p>
+            <p class="quote-text title-cinzel" [innerHTML]="service.quote"></p>
         </div>
     </section>
 
@@ -41,9 +41,9 @@
             </div>
             <div class="intro-text-col">
                 <p class="label-overline text-gold">SOBRE A PRÁTICA</p>
-                <h2 class="title-cinzel text-navy">O QUE É<br>{{ service.title }}?</h2>
+                <h2 class="title-cinzel text-navy" >{{service.what || 'O QUE É ' + service.title + '?'}}</h2>
                 <hr class="gold-divider" style="margin: 1.5rem 0;">
-                <p class="text-description">{{ service.description }}</p>
+                <div class="text-description" [innerHTML]="service.description"></div>
                 <p class="session-info-text">{{ service.sessionInfo }}</p>
             </div>
         </div>
@@ -84,16 +84,34 @@
             </div>
         </div>
     </section>
+  
+    <section *ngIf="this.idService === 'mesa-radionica' || this.idService === 'mesa-expansao'" class="process-section div-curva-top">
+        <div class="section-header text-center">
+            <p class="label-overline" style="color: rgba(211,158,54,0.7);">PASSO A PASSO</p>
+            <h2 class="title-cinzel text-gold">{{ service.titleFun || 'COMO FUNCIONA' }}</h2>
+            <hr class="gold-divider">
+        </div>
+        <div class="process-steps">
+            <div class="process-step" *ngFor="let step of service.process2; let last = last">
+                <div class="step-number title-cinzel">{{ step.step }}</div>
+                <div class="step-connector" *ngIf="!last"></div>
+                <div class="step-content">
+                    <h3>{{ step.title }}</h3>
+                    <p>{{ step.desc }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ======================== MODALIDADES ======================== -->
     <section class="modalities-section">
         <div class="section-header text-center">
-            <p class="label-overline" style="color: rgba(211,158,54,0.7);">COMO ATENDO</p>
+            <p class="label-overline" style="color: rgba(211,158,54,0.7);">COMO ACONTECE O ATENDIMENTO</p>
             <h2 class="title-cinzel text-gold">MODALIDADES</h2>
             <hr class="gold-divider">
         </div>
         <div class="modalities-container">
-            <div class="modality-box">
+            <div class="modality-box"  *ngIf="this.idService !== 'mesa-radionica' && this.idService !== 'mesa-expansao'">
                 <div class="modality-icon-wrap">
                     <mat-icon>location_on</mat-icon>
                 </div>
@@ -102,7 +120,7 @@
                 <hr class="gold-divider-small">
                 <p>{{ service.presencialDesc }}</p>
             </div>
-            <div class="modality-divider">
+            <div *ngIf="this.idService !== 'mesa-radionica' && this.idService !== 'mesa-expansao'" class="modality-divider">
                 <span class="title-cinzel">ou</span>
             </div>
             <div class="modality-box">
@@ -112,7 +130,7 @@
                 <h3 class="title-cinzel text-gold">ON-LINE</h3>
                 <p class="modality-location">Qualquer lugar do mundo</p>
                 <hr class="gold-divider-small">
-                <p>{{ service.onlineDesc }}</p>
+                <p [innerHTML]="service.onlineDesc"></p>
             </div>
         </div>
     </section>
