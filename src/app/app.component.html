@@ -1,4 +1,4 @@
-<app-navbar></app-navbar>
+<app-navbar *ngIf="!isLinksPage"></app-navbar>
 <router-outlet></router-outlet>
-<app-whatsapp></app-whatsapp>
-<app-footer></app-footer>
+<app-whatsapp *ngIf="!isLinksPage"></app-whatsapp>
+<app-footer *ngIf="!isLinksPage"></app-footer>

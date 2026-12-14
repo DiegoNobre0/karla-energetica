@@ -8,6 +8,7 @@ import { BloggerComponent } from './pages/blogger/blogger.component';
 import { ContatoComponent } from './pages/contato/contato.component';
 import { ApproveCommentComponent } from './components/approve-comment/approve-comment.component';
 import { RejectCommentComponent } from './components/reject-comment/reject-comment.component';
+import { LinksComponent } from './pages/links/links.component';
 
 const routes: Routes = [
   { path: "", component: HomeComponent },
@@ -17,7 +18,8 @@ const routes: Routes = [
  
   { path: 'contato', component: ContatoComponent },
   { path: 'approve-comment', component: ApproveCommentComponent },
-  { path: 'reject-comment', component: RejectCommentComponent }
+  { path: 'reject-comment', component: RejectCommentComponent },
+  { path: 'links', component: LinksComponent }
 
 ];
 

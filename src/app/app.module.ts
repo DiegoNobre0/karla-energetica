@@ -46,6 +46,7 @@ import { GoogleMapsModule } from '@angular/google-maps';
 import { WhatsappComponent } from './components/whatsapp/whatsapp.component';
 import { ApproveCommentComponent } from './components/approve-comment/approve-comment.component';
 import { RejectCommentComponent } from './components/reject-comment/reject-comment.component';
+import { LinksComponent } from './pages/links/links.component';
 import { MenuModule } from 'primeng/menu';
 @NgModule({
   declarations: [
@@ -59,7 +60,8 @@ import { MenuModule } from 'primeng/menu';
     ContatoComponent,
     WhatsappComponent,
     ApproveCommentComponent,
-    RejectCommentComponent
+    RejectCommentComponent,
+    LinksComponent
   ],
   imports: [
     BrowserModule,
